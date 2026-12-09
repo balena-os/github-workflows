@@ -226,6 +226,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyyaml
 
+      # Renovate proposes meta-balena patch releases from the tracked branch
+      - name: Track meta-balena ESR branch in .gitmodules
+        env:
+          OS_ESR_BRANCH: ${{ steps.select-meta-balena-esr-branch.outputs.os_esr_branch }}
+        run: |
+          git submodule set-branch --branch "${OS_ESR_BRANCH}" -- layers/meta-balena
+          git diff .gitmodules
+
       - name: Update version files
         run: |
           # Modify repo.yml
@@ -324,7 +332,7 @@ jobs:
             const baseTreeSha = execSync(`git show -s --format=%T "${parentSha}"`).toString().trim();
 
             // Files to commit (regular files)
-            const files = ['VERSION', 'CHANGELOG.md', 'repo.yml'];
+            const files = ['VERSION', 'CHANGELOG.md', 'repo.yml', '.gitmodules'];
 
             // Create blob entries for regular files
             const blobEntries = await Promise.all(files.map(async (file) => {
