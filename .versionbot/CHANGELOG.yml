@@ -1,4 +1,21 @@
 - commits:
+    - subject: "esr: Track the meta-balena ESR branch in .gitmodules"
+      hash: 5de48fe471ca28c8de4a633c7434fdee72ea667e
+      body: |
+        The ESR cut left `branch = master` on the meta-balena submodule, so
+        Renovate had no ESR branch to follow. Set it to the matching meta-balena
+        ESR branch and commit .gitmodules with the other ESR changes.
+      footer:
+        Change-type: minor
+        change-type: minor
+        Signed-off-by: Kyle Harding <kyle@balena.io>
+        signed-off-by: Kyle Harding <kyle@balena.io>
+      author: Kyle Harding
+      nested: []
+  version: 0.2.0
+  title: ""
+  date: 2026-12-10T12:10:50.420Z
+- commits:
     - subject: Update actions/create-github-app-token action to v3.4.0
       hash: d6251f773d7ae2c9c6bb19199da35aa0cbfe1707
       body: |
