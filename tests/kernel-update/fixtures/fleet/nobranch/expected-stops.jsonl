@@ -1,0 +1,2 @@
+{"id":"layers/meta-balena-raspberrypi/recipes-kernel/linux/linux-balena-bootloader_6.12.bb","role":"bootloader","outcome":"stopped","step":"discover","reason":"the kernel entry fetches with nobranch=1, so it tracks no branch","machines":["raspberrypi3","raspberrypi4-64"]}
+{"id":"layers/meta-balena-raspberrypi/recipes-kernel/linux/linux-raspberrypi_6.12.bb","role":"kernel","outcome":"stopped","step":"discover","reason":"the kernel entry fetches with nobranch=1, so it tracks no branch","machines":["raspberrypi3","raspberrypi4-64"]}

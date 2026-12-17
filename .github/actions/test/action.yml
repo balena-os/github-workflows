@@ -1,0 +1,34 @@
+# Flowzone runs .github/actions/test in its test phase.
+name: Test github-workflows
+description: Run the kernel update library tests
+
+# Flowzone always passes these inputs, so declare them.
+inputs:
+  json:
+    description: JSON-stringified object of all workflow inputs
+    required: true
+  secrets:
+    description: JSON-stringified object of all workflow secrets
+    required: true
+  variables:
+    description: JSON-stringified object of all workflow variables
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # shellcheck ships on the GitHub runners, so this adds no dependency.
+    - name: Lint the kernel update shell
+      shell: bash
+      run: |
+        set -euo pipefail
+        shellcheck --version | sed -n 2p
+        shellcheck -x scripts/kernel-update/*.sh tests/kernel-update/run-tests.sh
+
+    - name: Run the kernel update library tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash --version | head -n 1
+        python3 --version
+        ./tests/kernel-update/run-tests.sh

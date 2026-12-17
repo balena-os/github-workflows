@@ -1,0 +1,1 @@
+git://github.com/raspberrypi/linux.git;branch=rpi-6.18.y;protocol=https file://defconfig file://0001-fix.patch;sha256sum=aa11

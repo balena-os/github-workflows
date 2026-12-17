@@ -1,0 +1,35 @@
+[
+  {
+    "id": "linux-intel-6.18",
+    "recipes": [
+      "layers/meta-balena-up-board/recipes-kernel/linux/linux-intel_6.18.bb"
+    ],
+    "machines": [
+      "up-board"
+    ],
+    "roles": [
+      "kernel"
+    ],
+    "uri": "https://github.com/intel/linux-intel-lts.git",
+    "branch": "6.18/linux",
+    "sha": "6f60c9f6344f04a699abb69dd35bc294f6c306d8",
+    "version": "6.18.56",
+    "write_targets": [
+      "layers/meta-balena-up-board/recipes-kernel/linux/linux-intel_6.18.bb"
+    ],
+    "version_targets": [
+      {
+        "path": "layers/meta-balena-up-board/recipes-kernel/linux/linux-intel_6.18.bb",
+        "version": "6.18.56"
+      }
+    ],
+    "meta": {
+      "uri": "https://git.yoctoproject.org/yocto-kernel-cache",
+      "branch": "yocto-6.18",
+      "sha": "4101033495af309ba83fc76eb3c0cbd0fb030f8c",
+      "targets": [
+        "layers/meta-balena-up-board/recipes-kernel/linux/linux-intel_6.18.bb"
+      ]
+    }
+  }
+]

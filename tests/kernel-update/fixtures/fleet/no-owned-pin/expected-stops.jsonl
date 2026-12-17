@@ -1,0 +1,1 @@
+{"id":"layers/meta-tegra/recipes-kernel/linux/linux-tegra_4.9.bb","role":"kernel","outcome":"not-owned","step":"discover","reason":"SRCREV is held in layers/meta-tegra/recipes-kernel/linux/linux-tegra_4.9.bb, which a submodule owns","machines":["jetson-nano"]}

@@ -1,0 +1,1 @@
+{"id":"layers/meta-balena-raspberrypi/recipes-kernel/linux-kunbus/linux-kunbus_6.6.84.bb","role":"kernel","outcome":"stopped","step":"discover","reason":"SRCREV is not a 40 digit object name: v6.6.84-rt52-revpi9","machines":["revpi-connect-4"]}

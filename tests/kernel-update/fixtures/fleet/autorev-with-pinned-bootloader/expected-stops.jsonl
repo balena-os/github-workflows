@@ -1,0 +1,1 @@
+{"id":"layers/meta-bsp-imx9/recipes-kernel/linux/linux-compulab_6.6.52.bb","role":"kernel","outcome":"not-owned","step":"discover","reason":"SRCREV is held in layers/meta-bsp-imx9/recipes-versions/linux/linux-compulab_6.6.52.bbappend, which a submodule owns","machines":["iot-link"]}

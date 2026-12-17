@@ -1,0 +1,1 @@
+{"id":"layers/meta-ti/meta-ti-bsp/recipes-kernel/linux/linux-bb.org_git.bb","role":"kernel","outcome":"stopped","step":"discover","reason":"the kernel entry fetches the tag 6.1.80-ti-arm64-r58","machines":["beaglebone-ai64"]}

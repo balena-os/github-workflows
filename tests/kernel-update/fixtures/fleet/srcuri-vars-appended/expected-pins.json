@@ -1,0 +1,28 @@
+[
+  {
+    "id": "linux-imx-5.4",
+    "recipes": [
+      "layers/meta-balena-robustel-imx8mp/recipes-kernel/linux/linux-imx_5.4.bb"
+    ],
+    "machines": [
+      "eg5120-imx8mp"
+    ],
+    "roles": [
+      "kernel"
+    ],
+    "uri": "https://github.com/nxp-imx/linux-imx",
+    "branch": "imx_5.4.70_2.3.0",
+    "sha": "4f2631b022d843c1f2a5d34eae2fd98927a1a6c7",
+    "version": "5.4.70",
+    "write_targets": [
+      "layers/meta-balena-robustel-imx8mp/recipes-kernel/linux/linux-imx_5.4.bb"
+    ],
+    "version_targets": [
+      {
+        "path": "layers/meta-balena-robustel-imx8mp/recipes-kernel/linux/linux-imx_5.4.bb",
+        "version": "5.4.70"
+      }
+    ],
+    "meta": null
+  }
+]

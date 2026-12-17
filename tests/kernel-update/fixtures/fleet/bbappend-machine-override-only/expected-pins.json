@@ -1,0 +1,29 @@
+[
+  {
+    "id": "linux-yocto-5.15",
+    "recipes": [
+      "layers/poky/meta/recipes-kernel/linux/linux-yocto_5.15.bb"
+    ],
+    "machines": [
+      "genericx86-64",
+      "genericx86-64-ext"
+    ],
+    "roles": [
+      "kernel"
+    ],
+    "uri": "https://git.yoctoproject.org/linux-yocto.git",
+    "branch": "v5.15/standard/base",
+    "sha": "1d6ebc5d971a9ceaaca66d449147c2c5da9b7701",
+    "version": "5.15.223",
+    "write_targets": [
+      "layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.15.bbappend"
+    ],
+    "version_targets": [
+      {
+        "path": "layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.15.bbappend",
+        "version": "5.15.223"
+      }
+    ],
+    "meta": null
+  }
+]
