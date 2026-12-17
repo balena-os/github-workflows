@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<title>yocto-kernel-cache - Patches and configuration for the linux-yocto kernel tree</title>
+<meta name='generator' content='cgit 1.3.1-korg'/>
+<meta name='robots' content='nofollow'/>
+<link rel='stylesheet' type='text/css' href='/cgit-data/cgit.css'/>
+<script type='text/javascript' src='/cgit-data/cgit.js'></script>
+<link rel='shortcut icon' href='/favicon.ico'/>
+<link rel='alternate' title='Atom feed' href='https://git.yoctoproject.org/yocto-kernel-cache/atom/?h=master' type='application/atom+xml'/>
+<link rel='vcs-git' href='https://git.yoctoproject.org/yocto-kernel-cache' title='yocto-kernel-cache Git repository'/>
+</head>
+<body>
+<div id='cgit'><table id='header'>
+<tr>
+<td class='logo' rowspan='2'><a href='/'><img src='/cgit-data/cgit.png' alt='cgit logo'/></a></td>
+<td class='main'><a href='/'>index</a> : <a href='/yocto-kernel-cache/'>yocto-kernel-cache</a></td><td class='form'><form method='get'>
+<input type='hidden' name='qt' value='range'/><input type='hidden' name='q' value='b8749a29aeeda8c68874c58fbc0f2df39d8c9e98..HEAD'/><select name='h' onchange='this.form.submit();'>
+<option value='master' selected='selected'>master</option>
+<option value='yocto-3.10'>yocto-3.10</option>
+<option value='yocto-3.14'>yocto-3.14</option>
+<option value='yocto-3.19'>yocto-3.19</option>
+<option value='yocto-3.4'>yocto-3.4</option>
+<option value='yocto-3.5'>yocto-3.5</option>
+<option value='yocto-3.6'>yocto-3.6</option>
+<option value='yocto-3.7'>yocto-3.7</option>
+<option value='yocto-3.8'>yocto-3.8</option>
+<option value='yocto-4.1'>yocto-4.1</option>
+<option value='yocto-4.10'>yocto-4.10</option>
+<option value='yocto-4.12'>yocto-4.12</option>
+<option value='yocto-4.13'>yocto-4.13</option>
+<option value='yocto-4.14'>yocto-4.14</option>
+<option value='yocto-4.15'>yocto-4.15</option>
+<option value='yocto-4.18'>yocto-4.18</option>
+<option value='yocto-4.19'>yocto-4.19</option>
+<option value='yocto-4.4'>yocto-4.4</option>
+<option value='yocto-4.6'>yocto-4.6</option>
+<option value='yocto-4.8'>yocto-4.8</option>
+<option value='yocto-4.9'>yocto-4.9</option>
+<option value='yocto-5.0'>yocto-5.0</option>
+<option value='yocto-5.10'>yocto-5.10</option>
+<option value='yocto-5.13'>yocto-5.13</option>
+<option value='yocto-5.14'>yocto-5.14</option>
+<option value='yocto-5.15'>yocto-5.15</option>
+<option value='yocto-5.19'>yocto-5.19</option>
+<option value='yocto-5.2'>yocto-5.2</option>
+<option value='yocto-5.4'>yocto-5.4</option>
+<option value='yocto-5.6'>yocto-5.6</option>
+<option value='yocto-5.7'>yocto-5.7</option>
+<option value='yocto-5.8'>yocto-5.8</option>
+<option value='yocto-6.1'>yocto-6.1</option>
+<option value='yocto-6.10'>yocto-6.10</option>
+<option value='yocto-6.12'>yocto-6.12</option>
+<option value='yocto-6.16'>yocto-6.16</option>
+<option value='yocto-6.17'>yocto-6.17</option>
+<option value='yocto-6.18'>yocto-6.18</option>
+<option value='yocto-6.4'>yocto-6.4</option>
+<option value='yocto-6.5'>yocto-6.5</option>
+<option value='yocto-6.6'>yocto-6.6</option>
+<option value='yocto-7.2'>yocto-7.2</option>
+</select> <input type='submit' value='switch'/></form></td></tr>
+<tr><td class='sub'>Patches and configuration for the linux-yocto kernel tree</td><td class='sub right'>grokmirror user</td></tr></table>
+<table class='tabs'><tr><td>
+<a href='/yocto-kernel-cache/about/'>about</a><a href='/yocto-kernel-cache/'>summary</a><a href='/yocto-kernel-cache/refs/'>refs</a><a class='active' href='/yocto-kernel-cache/log/'>log</a><a href='/yocto-kernel-cache/tree/'>tree</a><a href='/yocto-kernel-cache/commit/'>commit</a><a href='/yocto-kernel-cache/diff/'>diff</a><a href='/yocto-kernel-cache/stats/'>stats</a></td><td class='form'><form class='right' method='get' action='/yocto-kernel-cache/log/'>
+<select name='qt'>
+<option value='grep'>log msg</option>
+<option value='author'>author</option>
+<option value='committer'>committer</option>
+<option value='range' selected='selected'>range</option>
+</select>
+<input class='txt' type='search' size='10' name='q' value='b8749a29aeeda8c68874c58fbc0f2df39d8c9e98..HEAD'/>
+<input type='submit' value='search'/>
+</form>
+</td></tr></table>
+<div class='content'><table class='list nowrap'><tr class='nohover'><th class='left'>Age</th><th class='left'>Commit message (<a href='/yocto-kernel-cache/log/?qt=range&amp;q=b8749a29aeeda8c68874c58fbc0f2df39d8c9e98..HEAD&amp;showmsg=1'>Expand</a>)</th><th class='left'>Author</th></tr>
+<tr><td><span class='age-days' data-ut='1796270235' title='2026-12-02 22:57:15 -0500'>11 days</span></td><td><a href='/yocto-kernel-cache/commit/?id=42b9d9ad79accdcf5df5533f0c27c09a62434029'>features: add crypto support for iwd</a><span class='decoration'><a class='deco' href='/yocto-kernel-cache/commit/?id=42b9d9ad79accdcf5df5533f0c27c09a62434029'>HEAD</a><a class='branch-deco' href='/yocto-kernel-cache/log/'>master</a></span></td><td>Upstream Author</td></tr>
+<tr><td><span class='age-days' data-ut='1796270235' title='2026-12-02 22:57:15 -0500'>11 days</span></td><td><a href='/yocto-kernel-cache/commit/?id=8e5fec3264f60509e7297a54b1493b2796776b6b'>features: add Arm CoreSight trace support</a></td><td>Upstream Author</td></tr>
+<tr><td><span class='age-days' data-ut='1796270235' title='2026-12-02 22:57:15 -0500'>11 days</span></td><td><a href='/yocto-kernel-cache/commit/?id=cd9a3f8750a4ab0054f47fb3287204a9ecde0ecb'>cfg: add DWARF5 and runtime diagnostics</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-23 09:56:11 -0500'>2026-11-23</span></td><td><a href='/yocto-kernel-cache/commit/?id=b05e67ac256df4f99d6ba00656f6a183bcebb3fc'>genericarm64.cfg: enable CONFIG_INTERCONNECT_QCOM_SHIKRA</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-18 23:49:01 -0500'>2026-11-18</span></td><td><a href='/yocto-kernel-cache/commit/?id=3b0f33a6c3d1c5a40f4f816ff0eadeeea667eae4'>cfg/fs/ext3: drop obsolete ext3 related configs</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-15 23:15:23 -0500'>2026-11-15</span></td><td><a href='/yocto-kernel-cache/commit/?id=759b44d4792e44bd5441d457f1ee7e4387e7fae1'>cgl/features/selinux/selinux.cfg: remove CONFIG_EXT3_FS_SECURITY</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-10 09:05:23 -0500'>2026-11-10</span></td><td><a href='/yocto-kernel-cache/commit/?id=89beb126323abcd8c61cc150964dfbde89c1af2b'>yaffs2: fix yaffs_mkdir error return</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-10 09:05:07 -0500'>2026-11-10</span></td><td><a href='/yocto-kernel-cache/commit/?id=5352a68ed41ed1a7c56ad50a260e190f45156ddd'>yaffs2: backport upstream bugfixes and restore remount handling</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 21:51:01 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=2378400885a42585ccef005c1a4487e3a86bce86'>aufs: refresh aufs6-base and aufs6-standalone against v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 16:31:15 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=e5186096b04ed35b568d2dbd1664ccc98b510112'>aufs: v7.4 API fix-ups</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 16:31:15 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=e077fdb47ace7f6ef6d92e2966fadc0a8b55205d'>yaffs2: v7.4 const mnt_idmap fix-up</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 15:20:18 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=1cfa46bfc3da4499e4af68282e5510858e7a7159'>ktypes/base: update hardware and non-hardware buckets for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 15:19:18 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=617357ec04e811753a51f8a7920ad012248188a6'>kern-features.rc: regenerate for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:40:14 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=5b29f1b481310983272597e2e30177c009e6ed58'>genericarm64: drop the serial8250_rpm_*() unexport revert</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:40:14 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=c11699f0e0762a1c63fbe4e8586a8ef06f4f04b2'>genericarm64: refresh the 8250_omap pm_runtime_irq_safe revert for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:29:25 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=e30fea59bfbb2e353f47d5d9f5788d262cbf25b8'>perf: drop the mips sgidefs.h patch for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:29:25 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=1c24812ef739bf56bbc74bd219c458f143abd370'>perf: refresh the python install prefix patch for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:29:25 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=8f81663509c41aa5991d51235fe7cd46861aa4b1'>yaffs2: refresh the import patch for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:26:27 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=c8f8ddb347140b12b2c43140b3203dfc3827aaf1'>patches/misc: refresh the rust debug info remap patch for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:24:53 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=c2c451c41591f3e5b34fea6b206ad3ab69a79fad'>arch/arm: refresh the drm fb-helper zeroing patch for v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:22:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=c255695c2cb49f0009aaf9918c1bebb27cab4706'>kver: bump to v7.4-rc2</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:22:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=26af15aa49bc01ef9d612ea6d9870d3fd47161d7'>ktypes/base: bump KERNEL_VERSION and branch to v7.4</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:37 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=21352bf0110d67b1bce68d5a5ecf2f15c9e191be'>genericarm64-clock.cfg: document why COMMON_CLK_QCOM is =m</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=4a2a709020ccd06e0b8512ea3042ca5f55f7b567'>security.cfg: change from DEBUG_WX to CHECK_WX</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=b48e98cce7a635657ab2d379bb727d933917a26b'>base.cfg: remove CONFIG_BFS_FS=n</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=6c865396f79052c2a1b3bd34ce7427001a22a794'>base.cfg: remove CONFIG_LLC2=n</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=750c3fbb0a8dce20ae0867c8eafca107a6467784'>genericarm64.cfg: change from CONFIG_GOOGLE to CONFIG_COREBOOT</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=6b395ea1fffa1c1a63233d5e92a62f2cf26a24a8'>genericarm64.cfg: enable SENSORS_SPD5118</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=0f0cf5fed2148ad9c5395b268d9439acfd34706c'>genericarm64.scc: enable I3C support</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=0a147b641dc3feea217d8b885b3e0eb218726a9b'>genericarm64-i2c.cfg: enable I2C_CROS_EC_TUNNEL as module</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=fd1ba1eb2063812f806ccaf23a038c727271005a'>genericarm64.cfg: enable SENSORS_MR75203</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=8d71435f16341d2d1acdf9ef80190b5b6bc7db25'>genericarm64-arch.cfg: enable Tensor G5 support</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=e96f239341144dd7af9151dca045b677fdee6ac6'>genericarm64.cfg: enable EMC2305 and PCA963x drivers</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=33c796124c9e83e7e3e10d9c0bca6d8ac603cf21'>genericarm64-clock.cfg: drop redundant Qualcomm clock entries</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=4bef18686781a817e783c3fd32606f71fc3bb65f'>genericarm64.cfg: enable TI_SCI_PROTOCOL as module</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=fae97b07ee2b54b8d2382aeb233ffe94bec92645'>genericarm64.cfg: enable PMIC5 Gen3 ADC thermal monitor</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=f921fe305fd956eaae67ce49271643356393ee80'>genericarm64: enable Engicam MicroGEA-STM32MP257D-RMM support</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=ae6d4a08c4b6288a27756ebb28609ea14e63ae85'>genericarm64.cfg: enable PHY_QCOM_QMP_PCIE_MULTIPHY</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:21 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=7aefac6267a6987ff0618867c75cdf97bd1756a2'>genericarm64.cfg: remove explicit QCOM_PDC and QCOM_MPM irqchip support</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-11-09 14:21:20 -0500'>2026-11-09</span></td><td><a href='/yocto-kernel-cache/commit/?id=c3ce74024da56f9ea2b377468640262ff107e14e'>generiarm64: enable drivers for Qualcomm SM8650 based Ayaneo Pocket S2 Gaming...</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=2bd6ffdc35bca3d65e89ba30724e6ea3fc554913'>intel-common-drivers.scc: change from keyboard-gpio.scc to keyboard-gpio-x86.scc</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=d1b1d4cde2761394bd97703388fb661d71d08dc0'>keyboard-gpio-x86.scc: add config snippet</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=f7b6854dedfcdaa3160b2228aff1c377d1c23979'>genericarm64.cfg: change from CRYPTO_DEV_QCOM_RNG to HW_RANDOM_QCOM</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=9b566190dce2ba740fd6a3f2b49028196a91d737'>genericarm64.cfg: enable EC_QCOM_HAMOA</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=c2c4cbefe9b273cfecabe2b6d1109f71375f96f3'>genericarm64-sound.cfg: enable SND_SOC_DMI</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=cfe0d2d97730b0aec0c55a1235d120188fb844b7'>genericarm64.cfg: remove CRYPTO_DEV_QCE support</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=1be9fffd06cfa446c9e2f72aa00797e72f82ab75'>genericarm64.cfg genericarm64-pinctrl.cfg: enable drivers for BeagleBadge</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=445fef7f67ebbd79cb124ead4ea066739c0c58be'>genericarm64.scc: enable arm64 keyboard drivers</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-14 10:25:32 -0400'>2026-10-14</span></td><td><a href='/yocto-kernel-cache/commit/?id=dea89739a1aa60e586e3d0be9cfd2242208027e1'>keyboard-arm64.scc: add config snippet</a></td><td>Upstream Author</td></tr>
+<tr><td><span title='2026-10-03 23:45:38 -0400'>2026-10-03</span></td><td><a href='/yocto-kernel-cache/commit/?id=6094d5453b538618be96cbdce193a6c7e8bbe39b'>aufs: preserve integration-coupled adaptations across the aufs7.x-rcN refresh</a></td><td>Upstream Author</td></tr>
+</table><ul class='pager'><li><a href='/yocto-kernel-cache/log/?qt=range&amp;q=b8749a29aeeda8c68874c58fbc0f2df39d8c9e98..HEAD&amp;ofs=50'>[next]</a></li></ul></div> <!-- class=content -->
+<div class='footer'>generated by <a href='https://git.zx2c4.com/cgit/about/'>cgit 1.3.1-korg</a> (<a href='https://git-scm.com/'>git 2.56.1</a>) at 2026-12-14 12:31:14 +0000</div>
+</div> <!-- id=cgit -->
+</body>
+</html>

@@ -1,0 +1,42 @@
+pattern	repo	commit	path	fixture
+yocto-machine-meta	balena-generic	55f705e528ffe8184f59ba63d8dbe5e9a31d6068	layers/meta-balena-generic/recipes-kernel/linux/linux-yocto_6.18.bb	y
+yocto-overridden-by-bbappend	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.0.bb	y
+yocto-overridden-by-bbappend	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.0.bbappend	y
+yocto-overridden-by-bbappend	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.8.bb	n
+yocto-overridden-by-bbappend	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.8.bbappend	n
+bbappend-machine-override-only	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.15.bbappend	y
+srcuri-prepend	balena-up-board	6540d12514a79bb8ca3f7e1eae0c757f6d38f80f	layers/meta-balena-up-board/recipes-kernel/linux/linux-intel_6.18.bb	y
+srcuri-vars-sha-in-two-files	balena-iot-gate-imx8	85ccadc254bef81463c135ffbad3902530ec245b	layers/meta-balena-imx8mm/recipes-kernel/linux/linux-balena-bootloader_6.6.3.bb	y
+srcuri-vars-sha-in-two-files	balena-iot-gate-imx8	85ccadc254bef81463c135ffbad3902530ec245b	layers/meta-balena-imx8mm/recipes-kernel/linux/linux-compulab_6.6.3.bbappend	y
+srcuri-vars-appended	balena-robustel-imx8mp	b2326f9071bbb9ef49ee21164ac67e3b8402f3b2	layers/meta-balena-robustel-imx8mp/recipes-kernel/linux/linux-imx_5.4.bb	y
+nobranch	balena-raspberrypi	f8808da5a7c817ebbceb49bfb70fb629fe33d143	layers/meta-balena-raspberrypi/recipes-kernel/linux/linux-raspberrypi_6.12.inc	y
+autorev-with-pinned-bootloader	balena-compulab-imx9	60117f4f9303e0a02678eee2541e5718608a29ce	layers/meta-balena-imx9/recipes-kernel/linux/linux-compulab_6.6.52.inc	y
+autorev-with-pinned-bootloader	balena-compulab-imx9	60117f4f9303e0a02678eee2541e5718608a29ce	layers/meta-balena-imx9/recipes-kernel/linux/linux-balena-bootloader_6.6.52.bbappend	y
+tag-pin-machine-override	balena-beaglebone	09469887df0911986c0b9aefba897387a1966f87	layers/meta-balena-beaglebone/recipes-kernel/linux/linux-bb.org_git.bbappend	y
+tag-pin	balena-raspberrypi	f8808da5a7c817ebbceb49bfb70fb629fe33d143	layers/meta-balena-raspberrypi/recipes-kernel/linux-kunbus/linux-kunbus_6.6.84.bb	y
+non-kernel-recipe	balena-raspberrypi	f8808da5a7c817ebbceb49bfb70fb629fe33d143	layers/meta-balena-raspberrypi/recipes-kernel/linux-firmware-rpidistro/linux-firmware-rpidistro_git.bb	y
+non-kernel-recipe	balena-beaglebone	09469887df0911986c0b9aefba897387a1966f87	layers/meta-balena-beaglebone/recipes-kernel/linux/bb-org-overlays.bb	n
+non-kernel-bbappend	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/linux-firmware/linux-firmware_%.bbappend	y
+non-kernel-bbappend	balena-robustel-imx8mp	b2326f9071bbb9ef49ee21164ac67e3b8402f3b2	layers/meta-balena-robustel-imx8mp/recipes-kernel/linux-firmware/linux-firmware_%.bbappend	n
+outside-pattern	balena-raspberrypi	f8808da5a7c817ebbceb49bfb70fb629fe33d143	layers/meta-balena-raspberrypi/recipes-kernel/unipi-kernel-modules/unipi-kernel-modules_3.10.bb	y
+outside-pattern	balena-raspberrypi	f8808da5a7c817ebbceb49bfb70fb629fe33d143	layers/meta-balena-raspberrypi/recipes-kernel/picontrol/picontrol_2.3.7.bb	n
+outside-pattern	balena-raspberrypi	f8808da5a7c817ebbceb49bfb70fb629fe33d143	layers/meta-balena-raspberrypi/recipes-kernel/sd8887-nxp/sd8887-nxp.bb	n
+outside-pattern	balena-allwinner	b0e27af1f1381e66f2d4a656343007512e16089c	layers/meta-balena-allwinner/recipes-kernel/rtl8189/rtl8189.bb	n
+outside-pattern	balena-compulab-imx8mp	83b7b87547d15622b62d1d8aafe7bb650d3fae41	layers/meta-balena-imx8mplus/recipes-kernel/cryptodev/cryptodev.inc	n
+outside-pattern	balena-generic	55f705e528ffe8184f59ba63d8dbe5e9a31d6068	layers/meta-balena-generic/recipes-kernel/kern-tools/kern-tools-native_git.bbappend	n
+outside-pattern	balena-up-board	6540d12514a79bb8ca3f7e1eae0c757f6d38f80f	layers/meta-balena-up-board/recipes-kernel/kern-tools/kern-tools-native_git.bbappend	n
+outside-pattern	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/rtl8812au/rtl8812au_5.1.5.bb	n
+outside-pattern	balena-intel	64fb7012d33047ba70297558536962999005b318	layers/meta-balena-genericx86/recipes-kernel/rtl8812bu/rtl8812bu_5.8.7.1.bb	n
+outside-pattern	balena-radxa	c455db899f97ef4a2a1090f4cbc85502b99abf36	layers/meta-balena-rockpi/recipes-kernel/rkwifibt-firmware/rkwifibt-firmware.bb	n
+tag-param	balena-beaglebone	09469887df0911986c0b9aefba897387a1966f87	layers/meta-balena-beaglebone/recipes-kernel/linux/linux-beagleboard_5.10.bb	y
+no-owned-pin	balena-board-template	cfb8bcf94bbb20d2e2c5fe0c31d84cb556fe91df		n
+no-owned-pin	balena-dart-mx8m-plus	de5b988590f5355f781da1b146a6ad2a4d059795		n
+no-owned-pin	balena-fsl-arm	c63f1a1801a16b5a7453eef456dc6cad141844ec		n
+no-owned-pin	balena-jetson	a26feb1d77c4ec3a25416a42c5594fd113fa7a3f		y
+no-owned-pin	balena-jetson-orin	c1b43ef831906d4c53f0bb8c55ca3152664e7f7d		n
+no-owned-pin	balena-jetson-thor	00f750db9b3f8fb9840c7c1a1da43724a7dc0194		n
+no-owned-pin	balena-kontron-mx8mm	8c75323061b37c7bfec4e05f598fa62a53eac9ea		n
+no-owned-pin	balena-owa5x	1456842448fa68d11f09e79b61b58dc0dd05c20b		n
+no-owned-pin	balena-phytec	b88ffe996f474b8f33db30b024120cc12465bade		n
+no-owned-pin	balena-variscite	7d24f5997e0e9883df1632a2024e966cb7c4f397		n
+no-owned-pin	balena-variscite-mx8	39782e7439ffa4123f2a882ef6fcfa1d519d4507		n

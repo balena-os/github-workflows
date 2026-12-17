@@ -1,0 +1,7 @@
+# actionlint 1.7.12 lacks job.workflow_repository and job.workflow_sha.
+# Drop this entry when actionlint learns them.
+# https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+paths:
+  .github/workflows/kernel-update.yml:
+    ignore:
+      - 'property "workflow_(repository|sha)" is not defined'

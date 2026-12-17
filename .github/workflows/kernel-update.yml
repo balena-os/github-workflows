@@ -1,0 +1,185 @@
+name: "Kernel update"
+
+# Decides which kernel pins of a device repository can move, and uploads one
+# decision file. Renovate owns every write to GitHub. The caller lives in
+# balena-os/.github as renovate-kernel.yml.
+#
+# scripts/kernel-update/decision_run.py is the whole of it. This file gives it
+# a checkout and uploads what it leaves.
+
+on:
+  workflow_call:
+    inputs:
+      repository:
+        description: The device repository, as owner/name. Empty means the caller repository.
+        required: false
+        type: string
+        default: ""
+      base-branch:
+        description: The branch discovery reads. Empty means the default branch of that repository.
+        required: false
+        type: string
+        default: ""
+      python-version:
+        description: Python for the BitBake parse. It must be one that every BitBake release in use supports.
+        required: false
+        type: string
+        # kirkstone BitBake fails to parse under Python 3.13.
+        default: "3.10"
+    secrets:
+      BALENAOS_CI_APP_PRIVATE_KEY:
+        required: true
+        description: Private key of the balenaOS CI GitHub App, raw or base64 encoded.
+    outputs:
+      conclusive:
+        description: True when every check of this repository gave a definite answer.
+        value: ${{ jobs.decide.outputs.conclusive }}
+
+# The App token below only fetches. Nothing in this workflow writes.
+permissions:
+  contents: read
+
+# The runner default lacks -u, and a step must not forget it.
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+env:
+  KU_REPOSITORY: ${{ inputs.repository || github.repository }}
+  # The balenaOS CI GitHub App.
+  KU_APP_ID: ${{ vars.BALENAOS_CI_APP_ID || '400859' }}
+
+# ubuntu-latest moved to 26.04, which has no python3.10 package.
+jobs:
+  decide:
+    name: Decide
+    runs-on: ubuntu-24.04
+    outputs:
+      conclusive: ${{ steps.decision.outputs.conclusive }}
+    # A cron and a manual run of the same repository must not race.
+    concurrency:
+      group: kernel-update-${{ inputs.repository || github.repository }}
+      cancel-in-progress: false
+    steps:
+      # An empty value makes checkout fall back to the caller repository.
+      - name: Check the workflow identity
+        env:
+          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          if [ -z "${WORKFLOW_REPOSITORY:-}" ] || ! [[ ${WORKFLOW_SHA:-} =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::job.workflow_repository or job.workflow_sha is empty, so the library checkout would take the caller repository at the caller ref"
+            exit 1
+          fi
+
+      # The library comes from the commit of this workflow.
+      - name: Check out the kernel update library
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .kernel-update
+          persist-credentials: false
+
+      - name: Decode the GitHub App private key
+        id: decode
+        env:
+          SECRET_VALUE: ${{ secrets.BALENAOS_CI_APP_PRIVATE_KEY }}
+        run: |
+          "${GITHUB_WORKSPACE}/.kernel-update/scripts/kernel-update/decode-app-key.sh"
+
+      # Owner scope: the submodules live in other repositories.
+      # Read only: Renovate owns every write.
+      - name: Generate GitHub App installation token
+        id: app_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ env.KU_APP_ID }}
+          private-key: ${{ steps.decode.outputs.private-key }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: read
+
+      # A cron payload has no device repository, so the API names the branch.
+      - name: Resolve the base branch
+        id: base
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          BASE_BRANCH: ${{ inputs.base-branch }}
+        run: |
+          branch=${BASE_BRANCH}
+          if [ -z "${branch}" ]; then
+            branch=$(gh api "repos/${KU_REPOSITORY}" --jq .default_branch)
+          fi
+          if [ -z "${branch}" ]; then
+            echo "::error::could not resolve the base branch of ${KU_REPOSITORY}"
+            exit 1
+          fi
+          echo "branch=${branch}" >>"${GITHUB_OUTPUT}"
+
+      # BitBake parses every layer, submodules included.
+      - name: Check out the device repository
+        id: checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ env.KU_REPOSITORY }}
+          ref: ${{ steps.base.outputs.branch }}
+          path: device
+          submodules: recursive
+          token: ${{ steps.app_token.outputs.token }}
+          persist-credentials: false
+
+      # The custom datasource names this file as its source and ignores the
+      # content. Without the file the lookup is empty, and Renovate reads an
+      # empty lookup as an update that disappeared and closes the pull request.
+      - name: Check that the repository has a Renovate config
+        run: |
+          if [ ! -f device/.github/renovate.json ]; then
+            echo "::error::${KU_REPOSITORY} has no .github/renovate.json, which the Renovate datasource needs"
+            exit 1
+          fi
+
+      - name: Set up Python for BitBake
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      # kirkstone BitBake refuses to start without this locale.
+      - name: Generate the en_US.UTF-8 locale
+        run: sudo locale-gen en_US.UTF-8
+
+      # A run that does not finish fails here and leaves no decision.
+      - name: Decide
+        id: decision
+        env:
+          BASE_BRANCH: ${{ steps.base.outputs.branch }}
+          BASE_SHA: ${{ steps.checkout.outputs.commit }}
+          # Public read only: the upstream kernel repositories.
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="${RUNNER_TEMP}/decision"
+          .kernel-update/scripts/kernel-update/decision_run.py \
+            device "${KU_REPOSITORY}" "${BASE_BRANCH}" "${BASE_SHA}" "${out}"
+          cat "${out}/summary.md" >>"${GITHUB_STEP_SUMMARY}"
+          {
+            echo "conclusive=$(jq -r .conclusive "${out}/decision.json")"
+            # Owner qualified: the artifact name must be unique in the run.
+            echo "name=${KU_REPOSITORY//\//-}"
+          } >>"${GITHUB_OUTPUT}"
+
+      # Renovate reads this artifact. A repository with no artifact is skipped,
+      # and its open pull requests stay as they are.
+      - name: Upload the decision
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: kernel-update-decision-${{ steps.decision.outputs.name }}
+          path: ${{ runner.temp }}/decision/decision.json
+          retention-days: 7
+          if-no-files-found: error
+
+      # After the upload: Renovate must still see that this is not conclusive.
+      - name: Fail on a failed outcome
+        run: |
+          if jq -e -s 'any(.[]; .outcome == "failed")' "${RUNNER_TEMP}/decision/outcomes.jsonl" >/dev/null; then
+            echo "::error::a pin failed, the Decide step names it"
+            exit 1
+          fi

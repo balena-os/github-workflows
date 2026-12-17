@@ -1,0 +1,35 @@
+[
+  {
+    "id": "linux-yocto-5.0",
+    "recipes": [
+      "layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.0.bb"
+    ],
+    "machines": [
+      "surface-pro-6"
+    ],
+    "roles": [
+      "kernel"
+    ],
+    "uri": "git://git.yoctoproject.org/linux-yocto.git",
+    "branch": "v5.0/standard/base",
+    "sha": "f990fd0ce123aa6035042efad09b2ddc3e7d48f4",
+    "version": "5.0.13",
+    "write_targets": [
+      "layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.0.bbappend"
+    ],
+    "version_targets": [
+      {
+        "path": "layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.0.bbappend",
+        "version": "5.0.13"
+      }
+    ],
+    "meta": {
+      "uri": "git://git.yoctoproject.org/yocto-kernel-cache",
+      "branch": "yocto-5.0",
+      "sha": "7f6e97c357746382d4339e7e0463637e715acd4b",
+      "targets": [
+        "layers/meta-balena-genericx86/recipes-kernel/linux/linux-yocto_5.0.bb"
+      ]
+    }
+  }
+]

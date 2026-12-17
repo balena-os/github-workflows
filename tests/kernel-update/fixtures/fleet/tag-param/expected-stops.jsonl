@@ -1,0 +1,1 @@
+{"id":"layers/meta-balena-beaglebone/recipes-kernel/linux/linux-beagleboard_5.10.bb","role":"kernel","outcome":"stopped","step":"discover","reason":"the kernel entry fetches the tag 5.10.162-ti-r59","machines":["beaglebone"]}

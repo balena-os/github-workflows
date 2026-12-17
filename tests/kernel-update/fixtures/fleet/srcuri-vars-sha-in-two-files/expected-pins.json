@@ -1,0 +1,31 @@
+[
+  {
+    "id": "linux-compulab-6.6",
+    "recipes": [
+      "layers/meta-balena-imx8mm/recipes-kernel/linux/linux-balena-bootloader_6.6.3.bb",
+      "layers/meta-bsp-imx8mm/recipes-kernel/linux/linux-compulab_6.6.3.bb"
+    ],
+    "machines": [
+      "iot-gate-imx8"
+    ],
+    "roles": [
+      "bootloader",
+      "kernel"
+    ],
+    "uri": "https://github.com/compulab-yokneam/linux-compulab",
+    "branch": "linux-compulab_v6.6.3",
+    "sha": "c0f74147d79e65b839284ed41d0ee73cbe483d90",
+    "version": "6.6.3",
+    "write_targets": [
+      "layers/meta-balena-imx8mm/recipes-kernel/linux/linux-balena-bootloader_6.6.3.bb",
+      "layers/meta-balena-imx8mm/recipes-kernel/linux/linux-compulab_6.6.3.bbappend"
+    ],
+    "version_targets": [
+      {
+        "path": "layers/meta-balena-imx8mm/recipes-kernel/linux/linux-balena-bootloader_6.6.3.bb",
+        "version": "6.6.3"
+      }
+    ],
+    "meta": null
+  }
+]
