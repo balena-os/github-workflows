@@ -1,4 +1,26 @@
 - commits:
+    - subject: "esr: base ESR branch on matching tag instead of master"
+      hash: 80cdaf97ed9b479d951524942505de4510d1498f
+      body: >
+        The curretn ESR creation workflow actually creates the ESR branch based
+        on the head of master on the device repo, and then checks out the head
+        of the ESR meta-balena branch.
+
+
+        Thiis should not be the behaviour - as it can lead to combinations of
+        untested components being released. It is not a true snapshot of the
+        repo at the time of the ESR that is being published.
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Ryan Cooke <ryan@balena.io>
+        signed-off-by: Ryan Cooke <ryan@balena.io>
+      author: Ryan Cooke
+      nested: []
+  version: 0.2.1
+  title: ""
+  date: 2026-12-18T18:03:21.692Z
+- commits:
     - subject: "esr: Track the meta-balena ESR branch in .gitmodules"
       hash: 5de48fe471ca28c8de4a633c7434fdee72ea667e
       body: |
