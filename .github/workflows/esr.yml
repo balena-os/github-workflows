@@ -323,26 +323,6 @@ jobs:
           Change-type: none
           EOF
 
-      # https://octokit.github.io/rest.js/v21/#git-create-ref
-      # https://docs.github.com/en/rest/git/refs?apiVersion=2022-11-28#create-a-reference
-      # The branch is created at the base tag's commit; the "Declare ESR"
-      # commit is added on top of it below.
-      - name: Create ESR branch
-        env:
-          REF: refs/heads/${{ steps.validate-inputs.outputs.esr_branch }}
-          SHA: ${{ steps.select-base.outputs.base_sha }}
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          github-token: ${{ steps.app_token.outputs.token }}
-          result-encoding: json
-          script: |
-            const { data: ref } = await github.rest.git.createRef({
-              ...context.repo,
-              ref: process.env.REF,
-              sha: process.env.SHA
-            });
-            return ref;
-
       # https://github.com/orgs/community/discussions/50055
       # https://www.levibotelho.com/development/commit-a-file-with-the-github-api/
       # https://octokit.github.io/rest.js/v21/#git-create-blob
@@ -430,21 +410,27 @@ jobs:
             core.info(`Created commit ${commit.sha}`);
             core.setOutput('sha', commit.sha);
 
-      # https://octokit.github.io/rest.js/v21/#git-update-ref
-      - name: Update branch ref
+      # https://octokit.github.io/rest.js/v21/#git-create-ref
+      # https://docs.github.com/en/rest/git/refs?apiVersion=2022-11-28#create-a-reference
+      # The ESR branch is only created once the "Declare ESR" commit exists, so
+      # a failure in any earlier step leaves no branch behind and the workflow
+      # can simply be re-run.
+      - name: Create ESR branch
         env:
-          REF: heads/${{ steps.validate-inputs.outputs.esr_branch }}
+          REF: refs/heads/${{ steps.validate-inputs.outputs.esr_branch }}
           SHA: ${{ steps.create_commit.outputs.sha }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ steps.app_token.outputs.token }}
+          result-encoding: json
           script: |
-            await github.rest.git.updateRef({
+            const { data: ref } = await github.rest.git.createRef({
               ...context.repo,
               ref: process.env.REF,
               sha: process.env.SHA
             });
-            core.info(`Updated ${process.env.REF} to ${process.env.SHA}`);
+            core.info(`Created ${process.env.REF} at ${process.env.SHA}`);
+            return ref;
 
       # https://octokit.github.io/rest.js/v21/#git-create-tag
       # https://docs.github.com/en/rest/git/tags#create-a-tag-object
