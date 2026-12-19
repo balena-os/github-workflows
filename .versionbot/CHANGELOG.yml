@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update actions/create-github-app-token action to v3.5.0
+      hash: 1dcdd3a58714acced01b1ecccc963d6dc983c9c6
+      body: |
+        Update actions/create-github-app-token from 3.4.0 to 3.5.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 0.2.2
+  title: ""
+  date: 2026-12-19T00:58:49.672Z
+- commits:
     - subject: "esr: base ESR branch on matching tag instead of master"
       hash: 80cdaf97ed9b479d951524942505de4510d1498f
       body: >
